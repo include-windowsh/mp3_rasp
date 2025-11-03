@@ -1,0 +1,24 @@
+[package]
+name = "mp3_player"
+build = "build.rs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0.95"
+gpiod = "0.3.0"
+# slint = { version = "1.9.2", default-features = false, features = ["backend-linuxkms-noseat", "compat-1-2", "renderer-software", "std", "log", "software-renderer-systemfonts", "accessibility"] }
+[dependencies.slint]
+path = "../slint/api/rs/slint/"
+default-features = false
+features = ["compat-1-2", "renderer-femtovg-wgpu", "std", "log", "accessibility", "backend-linuxkms-noseat", "renderer-software"]
+
+[build-dependencies]
+slint-build = {path = "../slint/api/rs/build/"}
+
+[features]
+testing = ["slint/backend-winit-wayland"]
+releasing = []
+
+[package.metadata.cross.build.env]
+volumes = ["__LIB_DEP=../slint"]

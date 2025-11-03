@@ -1,0 +1,47 @@
+import { Button, VerticalBox, HorizontalBox, ListView, TabWidget, StandardListView} from "std-widgets.slint";
+component Song inherits Rectangle{
+    height: 10px;
+    VerticalBox {
+        Image {source: @image-url("play.tif");}
+    }
+}
+export component Recipe inherits Window {
+    callback button-pressed(string);
+    in-out property <[{path: string, id: string}]> images;
+    
+    VerticalBox {
+        ListView {
+            
+
+        for one in root.images:texts := HorizontalBox{
+            Text{
+                text: one.path;
+            }
+            Text{
+                text: one.id;
+            }
+}
+            }
+    }
+}
+
+export component MainPoint inherits Window {
+    width: 160px;
+    height: 128px;
+    in-out property<int> index <=> tab.current-index;
+    in-out property <[StandardListViewItem]> list_items <=> list0.model;
+    pure callback this_callback <=> list0.chose_current;
+    tab := TabWidget {
+        Tab {
+            title: "First";
+            list0 := StandardListView {
+                //model: [{ text: "Blue" }, { text: "Red" }, { text: "Green" }];
+                //model: list_items;
+            }
+        }
+        Tab {
+            title: "Second";
+            Rectangle { background: pink; }
+        }
+    }
+}

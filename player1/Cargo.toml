@@ -1,0 +1,10 @@
+[package]
+name = "player1"
+version = "0.1.0"
+build = "build.rs"
+edition = "2021"
+
+[dependencies]
+slint = { version = "1.7.2", features = ["backend-linuxkms-noseat", "compat-1-2", "renderer-femtovg", "renderer-software"], default-features = false }
+[build-dependencies]
+slint-build = "1.7.0"
